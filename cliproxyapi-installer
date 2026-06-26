@@ -888,8 +888,8 @@ install_cliproxyapi() {
     download_file "$download_url" "$temp_file"
 
     # Stop service and processes if running (for upgrades)
-    # Must happen after download but before extract, because extract
-    # overwrites the running binary ("Text file busy" on Linux).
+    # Must happen after download but before setup_config, because
+    # setup_config copies the new binary over the running one ("Text file busy" on Linux).
     if [[ "$is_upgrade" == true ]]; then
         if is_service_running; then
             stop_service
